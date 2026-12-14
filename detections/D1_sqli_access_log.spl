@@ -1,0 +1,4 @@
+index=web sourcetype=access_combined
+| eval q=urldecode(uri_query)
+| where match(q, "(?i)union\s+select|'\s*or\s*'|'='")
+| table _time, clientip, uri_path, q, status
